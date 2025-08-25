@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University LMS Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #4ca1af;
+            --accent: #fdbb2d;
+            --light: #f5f8fb;
+            --dark: #1a2a6c;
+            --danger: #b21f1f;
+            --success: #4cc759;
+            --student: #3498db;
+            --faculty: #9b59b6;
+            --teacher: #2ecc71;
+            --sidebar-width: 250px;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 32px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .auth-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .login-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .register-btn {
+            background: var(--accent);
+            border: 2px solid var(--accent);
+            color: var(--primary);
+        }
+        
+        .register-btn:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--light) 0%, #e4efe9 100%);
+        }
+        
+        /* Courses Section */
+        .courses {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: modalopen 0.5s;
+            position: relative;
+        }
+        
+        @keyframes modalopen {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: var(--danger);
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            text-align: left;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .form-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .dashboard-container {
+            display: flex;
+        }
+        
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 80px;
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--secondary);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-text {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .account-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-card h3 a {
+            font-size: 14px;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .dashboard-card ul {
+            list-style: none;
+        }
+        
+        .dashboard-card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .dashboard-card ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .dashboard-card ul li a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .dashboard-card ul li a:hover {
+            text-decoration: underline;
+        }
+        
+        .course-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .course-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--success);
+            border-radius: 4px;
+        }
+        
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .page-content h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            border: 2px solid var(--accent);
+            display: none;
+        }
+        
+        .chat-header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .chat-header h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .close-chat {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: var(--light);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            align-self: flex-start;
+            background-color: #e8f5ff;
+            border-bottom-left-radius: 4px;
+            color: #2c3e50;
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background-color: #d1edfe;
+            border-bottom-right-radius: 4px;
+            color: #2c3e50;
+        }
+        
+        .time-stamp {
+            font-size: 10px;
+            color: #7a8c9d;
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background-color: white;
+            border-top: 1px solid #e6e6e6;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 15px;
+        }
+        
+        .chat-input button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .chat-input button:hover {
+            background-color: var(--primary);
+        }
+        
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 10px 15px;
+            background-color: white;
+            border-top: 1px solid #e6e6e6;
+        }
+        
+        .suggestion-chip {
+            background-color: #e8f5ff;
+            border: 1px solid #c6e2ff;
+            border-radius: 18px;
+            padding: 6px 12px;
+            margin: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .suggestion-chip:hover {
+            background-color: #d1edfe;
+        }
+        
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 999;
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .chatbot-toggle i {
+            font-size: 24px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .feature-card, .type-card {
+                margin-bottom: 20px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: fixed;
+                z-index: 1002;
+                left: -100%;
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 1003;
+                background: var(--primary);
+                color: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+            
+            .chatbot-container {
+                width: 90%;
+                right: 5%;
+                bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>University LMS Portal</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-section="home">Home</a></li>
+                        <li><a href="#" data-section="about">About</a></li>
+                        <li><a href="#" data-section="courses">Courses</a></li>
+                        <li><a href="#" data-section="contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#" class="auth-btn login-btn" id="loginBtn">Login</a>
+                    <a href="#" class="auth-btn register-btn" id="registerBtn">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home-section">
+        <div class="container">
+            <h2>Welcome to University LMS Portal</h2>
+            <p>A complete platform for students, faculty, and teachers to manage academic activities, resources, and communication.</p>
+            <button class="btn" id="heroLoginBtn">Login to Your Account</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portal Features</h2>
+                <p>Our LMS provides comprehensive tools for all academic needs</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Course Management</h3>
+                    <p>Access course materials, submit assignments, and track your progress all in one place.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Grades & Results</h3>
+                    <p>View your grades, transcripts, and academic performance metrics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Schedule Planning</h3>
+                    <p>View your class schedule, important dates, and academic calendar with ease.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Hostel Management</h3>
+                    <p>Apply for hostel rooms, check allocations, and submit maintenance requests.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Transportation</h3>
+                    <p>View bus schedules, routes, and manage your transportation needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication</h3>
+                    <p>Connect with instructors, classmates, and staff through our messaging system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about-section" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Our University</h2>
+                <p>Learn about our history, mission, and values</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>Our History</h3>
+                <p>Founded in 1985, our university has been a leading institution in providing quality education to students from all over the world. We have a rich history of academic excellence and innovation.</p>
+                
+                <h3>Our Mission</h3>
+                <p>To provide accessible, high-quality education that prepares students for successful careers and lifelong learning. We strive to create an inclusive environment that fosters intellectual growth and personal development.</p>
+                
+                <h3>Our Values</h3>
+                <ul>
+                    <li>Excellence in teaching and learning</li>
+                    <li>Integrity and ethical behavior</li>
+                    <li>Diversity and inclusion</li>
+                    <li>Innovation and creativity</li>
+                    <li>Community engagement</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses-section" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Available Courses</h2>
+                <p>Explore our wide range of academic programs</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Computer Science</h3>
+                    <ul>
+                        <li>Introduction to Programming</li>
+                        <li>Data Structures & Algorithms</li>
+                        <li>Database Systems</li>
+                        <li>Artificial Intelligence</li>
+                        <li>Web Development</li>
+                        <li>Software Engineering</li>
+                    </ul>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Business Administration</h3>
+                    <ul>
+                        <li>Principles of Management</li>
+                        <li>Marketing Fundamentals</li>
+                        <li>Financial Accounting</li>
+                        <li>Business Ethics</li>
+                        <li>Strategic Management</li>
+                        <li>Entrepreneurship</li>
+                    </ul>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Engineering</h3>
+                    <ul>
+                        <li>Electrical Engineering</li>
+                        <li>Mechanical Engineering</li>
+                        <li>Civil Engineering</li>
+                        <li>Chemical Engineering</li>
+                        <li>Biomedical Engineering</li>
+                        <li>Computer Engineering</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact-section" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our administration</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>University Contact Information</h3>
+                <div class="account-info">
+                    <div class="info-card">
+                        <p><strong>Address:</strong> 123 University Avenue, City, Country</p>
+                    </div>
+                    <div class="info-card">
+                        <p><strong>Phone:</strong> +1 (123) 456-7890</p>
+                    </div>
+                    <div class="info-card">
+                        <p><strong>Email:</strong> info@university.edu</p>
+                    </div>
+                </div>
+                
+                <h3>Department Contacts</h3>
+                <div class="account-info">
+                    <div class="info-card">
+                        <p><strong>Admissions:</strong> admissions@university.edu</p>
+                    </div>
+                    <div class="info-card">
+                        <p><strong>Registrar:</strong> registrar@university.edu</p>
+                    </div>
+                    <div class="info-card">
+                        <p><strong>Student Affairs:</strong> studentaffairs@university.edu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2 class="form-title">Login to LMS Portal</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">University Email</label>
+                    <input type="email" id="email" required placeholder="Enter your university email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-group">
+                    <label for="accountType">Login As</label>
+                    <select id="accountType" required>
+                        <option value="">Select Account Type</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+                <div class="form-footer">
+                    <p><a href="#">Forgot Password?</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Section (Initially Hidden) -->
+    <section class="dashboard" id="dashboard">
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="sidebarUserName">Ayesha Saed</h3>
+                    <p id="sidebarUserRole">Student</p>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#" data-page="profile"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="#" data-page="courses"><i class="fas fa-book"></i> Courses</a></li>
+                <li><a href="#" data-page="schedule"><i class="fas fa-calendar"></i> Schedule</a></li>
+                <li><a href="#" data-page="grades"><i class="fas fa-chart-bar"></i> Grades & Results</a></li>
+                <li><a href="#" data-page="assignments"><i class="fas fa-file-alt"></i> Assignments</a></li>
+                <li><a href="#" data-page="attendance"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                <li><a href="#" data-page="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#" data-page="hostel"><i class="fas fa-home"></i> Hostel</a></li>
+                <li><a href="#" data-page="transport"><i class="fas fa-bus"></i> Transportation</a></li>
+                <li><a href="#" data-page="messages"><i class="fas fa-comments"></i> Messages</a></li>
+                <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h2 class="welcome-text">Welcome back, <span id="userName">Ayesha</span>!</h2>
+                <p>Here's your academic summary for today</p>
+                <div class="account-info">
+                    <div class="info-card">
+                        <p><strong>ID:</strong> <span id="userId">ST-2023-789</span></p>
+                    </div>
+                    <div class="info-card">
+                        <p><strong>Program:</strong> <span id="userProgram">BS Computer Science</span></p>
+                    </div>
+                    <div class="info-card">
+                        <p><strong>Semester:</strong> <span id="userSemester">Fall 2023</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div class="page-content active" id="dashboard-page">
+                <h2>Dashboard Overview</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>My Courses <a href="#">View All</a></h3>
+                        <div class="course-card">
+                            <h4>Introduction to Programming</h4>
+                            <p>CS101 - Dr. Ahmed Khan</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75%"></div>
+                            </div>
+                            <p>Progress: 75%</p>
+                        </div>
+                        <div class="course-card">
+                            <h4>Data Structures & Algorithms</h4>
+                            <p>CS201 - Dr. Fatima Ali</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 60%"></div>
+                            </div>
+                            <p>Progress: 60%</p>
+                        </div>
+                        <div class="course-card">
+                            <h4>Database Systems</h4>
+                            <p>CS301 - Prof. Usman Hassan</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%"></div>
+                            </div>
+                            <p>Progress: 45%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Upcoming Assignments <a href="#">View All</a></h3>
+                        <ul>
+                            <li>
+                                <span>Programming Assignment 3</span>
+                                <span>Due: Tomorrow</span>
+                            </li>
+                            <li>
+                                <span>Database Project Proposal</span>
+                                <span>Due: 3 days</span>
+                            </li>
+                            <li>
+                                <span>Algorithms Quiz 2</span>
+                                <span>Due: 5 days</span>
+                            </li>
+                            <li>
+                                <span>Research Paper</span>
+                                <span>Due: 2 weeks</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Recent Grades <a href="#">View All</a></h3>
+                        <ul>
+                            <li>
+                                <span>Programming Quiz 2</span>
+                                <span>88%</span>
+                            </li>
+                            <li>
+                                <span>Algorithms Assignment 1</span>
+                                <span>92%</span>
+                            </li>
+                            <li>
+                                <span>Database Lab 3</span>
+                                <span>85%</span>
+                            </li>
+                            <li>
+                                <span>Mathematics Midterm</span>
+                                <span>78%</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Notifications <a href="#">View All</a></h3>
+                        <ul>
+                            <li>
+                                <span>New announcement in CS101</span>
+                                <span>2 hours ago</span>
+                            </li>
+                            <li>
+                                <span>Grade posted for Assignment 2</span>
+                                <span>Yesterday</span>
+                            </li>
+                            <li>
+                                <span>Hostel fee payment reminder</span>
+                                <span>2 days ago</span>
+                            </li>
+                            <li>
+                                <span>Transport route changes</span>
+                                <span>3 days ago</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Schedule Today <a href="#">View Full Schedule</a></h3>
+                        <ul>
+                            <li>
+                                <span>09:00 - 10:30</span>
+                                <span>CS101 (Room A-12)</span>
+                            </li>
+                            <li>
+                                <span>11:00 - 12:30</span>
+                                <span>CS201 (Lab B-05)</span>
+                            </li>
+                            <li>
+                                <span>14:00 - 15:30</span>
+                                <span>CS301 (Room C-08)</span>
+                            </li>
+                            <li>
+                                <span>16:00 - 17:00</span>
+                                <span>Library Study Session</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#">Course Registration</a></li>
+                            <li><a href="#">Exam Schedule</a></li>
+                            <li><a href="#">Hostel Application</a></li>
+                            <li><a href="#">Transport Request</a></li>
+                            <li><a href="#">Fee Payment</a></li>
+                            <li><a href="#">Academic Calendar</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page-content" id="profile-page">
+                <h2>My Profile</h2>
+                <div class="dashboard-card">
+                    <h3>Personal Information</h3>
+                    <div class="account-info">
+                        <div class="info-card">
+                            <p><strong>Full Name:</strong> Ayesha Saed</p>
+                        </div>
+                        <div class="info-card">
+                            <p><strong>Student ID:</strong> ST-2023-789</p>
+                        </div>
+                        <div class="info-card">
+                            <p><strong>Email:</strong> ayeshasaed17@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="account-info">
+                        <div class="info-card">
+                            <p><strong>Program:</strong> BS Computer Science</p>
+                        </div>
+                        <div class="info-card">
+                            <p><strong>Semester:</strong> Fall 2023</p>
+                        </div>
+                        <div class="info-card">
+                            <p><strong>CGPA:</strong> 3.75</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Contact Information</h3>
+                    <div class="account-info">
+                        <div class="info-card">
+                            <p><strong>Phone:</strong> +92 300 1234567</p>
+                        </div>
+                        <div class="info-card">
+                            <p><strong>Address:</strong> Hostel B, Room 204</p>
+                        </div>
+                        <div class="info-card">
+                            <p><strong>Emergency Contact:</strong> +92 321 7654321</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Page -->
+            <div class="page-content" id="courses-page">
+                <h2>My Courses</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Current Courses</h3>
+                        <div class="course-card">
+                            <h4>Introduction to Programming</h4>
+                            <p><strong>Code:</strong> CS101</p>
+                            <p><strong>Instructor:</strong> Dr. Ahmed Khan</p>
+                            <p><strong>Schedule:</strong> Mon, Wed 09:00-10:30</p>
+                            <p><strong>Credits:</strong> 3</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75%"></div>
+                            </div>
+                            <p>Progress: 75%</p>
+                        </div>
+                        
+                        <div class="course-card">
+                            <h4>Data Structures & Algorithms</h4>
+                            <p><strong>Code:</strong> CS201</p>
+                            <p><strong>Instructor:</strong> Dr. Fatima Ali</p>
+                            <p><strong>Schedule:</strong> Tue, Thu 11:00-12:30</p>
+                            <p><strong>Credits:</strong> 4</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 60%"></div>
+                            </div>
+                            <p>Progress: 60%</p>
+                        </div>
+                        
+                        <div class="course-card">
+                            <h4>Database Systems</h4>
+                            <p><strong>Code:</strong> CS301</p>
+                            <p><strong>Instructor:</strong> Prof. Usman Hassan</p>
+                            <p><strong>Schedule:</strong> Mon, Wed 14:00-15:30</p>
+                            <p><strong>Credits:</strong> 3</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%"></div>
+                            </div>
+                            <p>Progress: 45%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Course Resources</h3>
+                        <ul>
+                            <li><a href="#">CS101 - Lecture Notes</a></li>
+                            <li><a href="#">CS101 - Assignment Guidelines</a></li>
+                            <li><a href="#">CS201 - Lab Manual</a></li>
+                            <li><a href="#">CS201 - Reference Books</a></li>
+                            <li><a href="#">CS301 - Project Guidelines</a></li>
+                            <li><a href="#">CS301 - Sample Databases</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add more page content divs for other sections -->
+            <div class="page-content" id="schedule-page">
+                <h2>Class Schedule</h2>
+                <div class="dashboard-card">
+                    <h3>Weekly Schedule</h3>
+                    <p>Your complete class schedule will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="grades-page">
+                <h2>Grades & Results</h2>
+                <div class="dashboard-card">
+                    <h3>Academic Performance</h3>
+                    <p>Your grades and results will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="assignments-page">
+                <h2>Assignments</h2>
+                <div class="dashboard-card">
+                    <h3>Pending Assignments</h3>
+                    <p>Your assignments will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="attendance-page">
+                <h2>Attendance</h2>
+                <div class="dashboard-card">
+                    <h3>Attendance Record</h3>
+                    <p>Your attendance record will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="notifications-page">
+                <h2>Notifications</h2>
+                <div class="dashboard-card">
+                    <h3>University Announcements</h3>
+                    <p>Your notifications will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="hostel-page">
+                <h2>Hostel Information</h2>
+                <div class="dashboard-card">
+                    <h3>Hostel Details</h3>
+                    <p>Your hostel information will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="transport-page">
+                <h2>Transportation</h2>
+                <div class="dashboard-card">
+                    <h3>Transport Schedule</h3>
+                    <p>Your transportation details will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="messages-page">
+                <h2>Messages</h2>
+                <div class="dashboard-card">
+                    <h3>Inbox</h3>
+                    <p>Your messages will be displayed here.</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="settings-page">
+                <h2>Settings</h2>
+                <div class="dashboard-card">
+                    <h3>Account Settings</h3>
+                    <p>Your settings will be displayed here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Toggle Button -->
+    <div class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comment"></i>
+    </div>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chat-header">
+            <h3>University Assistant</h3>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Online</span>
+            </div>
+            <div class="close-chat" id="closeChat">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! I'm your university assistant. How can I help you today?
+                <div class="time-stamp">Just now</div>
+            </div>
+        </div>
+        
+        <div class="suggestions">
+            <div class="suggestion-chip" data-query="How to submit assignment?">How to submit assignment?</div>
+            <div class="suggestion-chip" data-query="When is the exam schedule?">When is the exam schedule?</div>
+            <div class="suggestion-chip" data-query="How to apply for hostel?">How to apply for hostel?</div>
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type your question here...">
+            <button id="sendMessageBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>University LMS Portal</h3>
+                    <p>A comprehensive platform for students, faculty, and teachers to manage academic activities and resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-section="home">Home</a></li>
+                        <li><a href="#" data-section="about">About</a></li>
+                        <li><a href="#" data-section="courses">Courses</a></li>
+                        <li><a href="#" data-section="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 University Ave, City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@university.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 University LMS Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const heroLoginBtn = document.getElementById('heroLoginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeModal = document.getElementById('closeModal');
+        const loginForm = document.getElementById('loginForm');
+        const dashboard = document.getElementById('dashboard');
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChat = document.getElementById('closeChat');
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const sidebarMenuLinks = document.querySelectorAll('.sidebar-menu a');
+        const pageContents = document.querySelectorAll('.page-content');
+        const navLinks = document.querySelectorAll('nav a');
+        const footerLinks = document.querySelectorAll('.footer-section a');
+        const sections = document.querySelectorAll('section');
+        
+        // User data
+        let currentUser = null;
+        
+        // Chatbot responses dataset
+        const chatbotDataset = {
+            "hello": "Hello! How can I assist you with your university inquiries today?",
+            "hi": "Hi there! What would you like to know about our university?",
+            "assignment": "To submit an assignment, go to the 'Assignments' section in your course, click on the assignment, and upload your file. Make sure to submit before the deadline.",
+            "exam": "The exam schedule is available in the 'Exam Schedule' section of your portal. You can also check with your course instructor for specific details.",
+            "hostel": "To apply for hostel accommodation, go to the 'Hostel' section in your portal and fill out the application form. The deadline for applications is usually at the start of each semester.",
+            "transport": "University transport schedules and routes are available in the 'Transportation' section. You can also apply for a transport pass there.",
+            "grades": "Your grades are available in the 'Grades & Results' section. You can view your performance for each course and semester.",
+            "course": "You can register for courses in the 'Course Registration' section during the registration period. If you need help, contact your academic advisor.",
+            "fee": "Fee payment can be made online through the 'Fee Payment' section. You can view your fee statement and pay using various methods.",
+            "library": "The university library is open from 8 AM to 10 PM on weekdays and 10 AM to 6 PM on weekends. You can access online resources through the 'Library' section.",
+            "thanks": "You're welcome! Feel free to ask if you have any other questions.",
+            "thank you": "You're welcome! Is there anything else I can help you with?",
+            "default": "I'm sorry, I don't have information about that. Please contact the university helpdesk at helpdesk@university.edu or call (555) 123-4567 for further assistance."
+        };
+        
+        // Event Listeners
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginModal();
+        });
+        
+        registerBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Registration page would open here. For demo, please use the login feature.');
+        });
+        
+        heroLoginBtn.addEventListener('click', function() {
+            showLoginModal();
+        });
+        
+        closeModal.addEventListener('click', function() {
+            loginModal.style.display = 'none';
+        });
+        
+        chatbotToggle.addEventListener('click', function() {
+            chatbotContainer.style.display = 'flex';
+        });
+        
+        closeChat.addEventListener('click', function() {
+            chatbotContainer.style.display = 'none';
+        });
+        
+        sendMessageBtn.addEventListener('click', function() {
+            sendMessage();
+        });
+        
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        menuToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+        });
+        
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            logoutUser();
+        });
+        
+        // Add event listeners to sidebar menu links
+        sidebarMenuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (this.id !== 'logoutBtn') {
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update active class
+                    sidebarMenuLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Add event listeners to navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                showSection(section);
+                
+                // Update active class
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Add event listeners to footer links
+        footerLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                if (section) {
+                    showSection(section);
+                    
+                    // Update active class in navigation
+                    navLinks.forEach(l => {
+                        l.classList.remove('active');
+                        if (l.getAttribute('data-section') === section) {
+                            l.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+        });
+        
+        // Add event listeners to suggestion chips
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                const query = this.getAttribute('data-query');
+                userInput.value = query;
+                sendMessage();
+            });
+        });
+        
+        // Form Submissions
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const accountType = document.getElementById('accountType').value;
+            
+            // Simple validation
+            if (!email || !password || !accountType) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            // Simulate login
+            loginUser(email, password, accountType);
+        });
+        
+        // Functions
+        function showLoginModal() {
+            loginModal.style.display = 'block';
+        }
+        
+        function loginUser(email, password, accountType) {
+            // In a real application, this would be an API call
+            // For demo purposes, we'll simulate a successful login
+            
+            currentUser = {
+                name: "Ayesha Saed",
+                email: email,
+                type: accountType,
+                id: "ST-2023-789",
+                program: "BS Computer Science",
+                semester: "Fall 2023",
+                status: 'Active'
+            };
+            
+            // Update UI
+            updateDashboard();
+            
+            // Hide modal and show dashboard
+            loginModal.style.display = 'none';
+            dashboard.style.display = 'block';
+            
+            // Hide all sections
+            sections.forEach(section => {
+                if (section.id !== 'dashboard') {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Change login button to logout
+            loginBtn.textContent = 'Logout';
+            loginBtn.removeEventListener('click', null);
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                logoutUser();
+            });
+            
+            // Hide register button
+            registerBtn.style.display = 'none';
+            
+            // Show chatbot toggle
+            chatbotToggle.style.display = 'flex';
+        }
+        
+        function logoutUser() {
+            currentUser = null;
+            
+            // Reset UI
+            dashboard.style.display = 'none';
+            
+            // Show all sections
+            sections.forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            // Show home section
+            showSection('home');
+            
+            // Reset login button
+            loginBtn.textContent = 'Login';
+            loginBtn.removeEventListener('click', null);
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showLoginModal();
+            });
+            
+            // Show register button
+            registerBtn.style.display = 'block';
+            
+            // Hide chatbot
+            chatbotContainer.style.display = 'none';
+            chatbotToggle.style.display = 'none';
+            
+            // Close sidebar on mobile
+            sidebar.classList.remove('active');
+        }
+        
+        function updateDashboard() {
+            if (!currentUser) return;
+            
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name.split(' ')[0];
+            document.getElementById('sidebarUserName').textContent = currentUser.name;
+            document.getElementById('sidebarUserRole').textContent = currentUser.type.charAt(0).toUpperCase() + currentUser.type.slice(1);
+            document.getElementById('userId').textContent = currentUser.id;
+            document.getElementById('userProgram').textContent = currentUser.program;
+            document.getElementById('userSemester').textContent = currentUser.semester;
+        }
+        
+        function showPage(pageId) {
+            // Hide all page contents
+            pageContents.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            const selectedPage = document.getElementById(`${pageId}-page`);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+        }
+        
+        function showSection(sectionId) {
+            // Hide all sections
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show the selected section
+            const selectedSection = document.getElementById(`${sectionId}-section`);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+                
+                // Scroll to the section
+                selectedSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function sendMessage() {
+            const message = userInput.value.trim();
+            
+            if (message === "") return;
+            
+            // Add user message to chat
+            addMessage(message, "user");
+            
+            // Clear input field
+            userInput.value = "";
+            
+            // Get response after a short delay
+            setTimeout(() => {
+                const response = getResponse(message);
+                addMessage(response, "bot");
+            }, 1000);
+        }
+        
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(sender + '-message');
+            
+            messageDiv.textContent = text;
+            
+            // Add timestamp
+            const timeStamp = document.createElement('div');
+            timeStamp.classList.add('time-stamp');
+            timeStamp.textContent = new Date().toLocaleTimeString();
+            
+            messageDiv.appendChild(timeStamp);
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom of chat
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function getResponse(input) {
+            input = input.toLowerCase();
+            
+            // Check predefined responses
+            for (const [key, value] of Object.entries(chatbotDataset)) {
+                if (input.includes(key)) {
+                    return value;
+                }
+            }
+            
+            return chatbotDataset["default"];
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide chatbot toggle initially
+            chatbotToggle.style.display = 'none';
+            
+            // Set home section as active by default
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
